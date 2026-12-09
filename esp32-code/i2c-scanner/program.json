@@ -1,0 +1,6 @@
+{
+  "name": "Dò địa chỉ thiết bị I2C",
+  "version": "1.1.0",
+  "description": "Quét toàn bộ dải địa chỉ 0x01–0x7E trên bus I2C (SDA 21 / SCL 22) để kiểm tra kết nối màn hình OLED và các module cảm biến.",
+  "chip": "ESP32"
+}

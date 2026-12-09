@@ -1,0 +1,6 @@
+{
+  "name": "ESP32 Flash Studio",
+  "description": "Nạp firmware ESP32 trực tiếp từ trình duyệt qua Web Serial API, không cần cài đặt phần mềm.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

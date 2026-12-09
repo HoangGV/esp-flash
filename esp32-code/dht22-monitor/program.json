@@ -1,0 +1,6 @@
+{
+  "name": "Cảm biến DHT22",
+  "version": "1.0.2",
+  "description": "Đọc nhiệt độ, độ ẩm và chỉ số cảm nhiệt từ cảm biến DHT22 trên chân GPIO 4, xuất dữ liệu JSON qua Serial mỗi 2 giây.",
+  "chip": "ESP32"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "WiFi Scanner 2.4GHz",
+  "version": "1.1.0",
+  "description": "Quét toàn bộ mạng Wi-Fi xung quanh theo chu kỳ 5 giây, hiển thị SSID, cường độ tín hiệu RSSI, kênh và loại mã hóa qua Serial.",
+  "chip": "ESP32"
+}

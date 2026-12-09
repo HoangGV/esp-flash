@@ -1,0 +1,6 @@
+{
+  "name": "BLE Beacon quảng bá",
+  "version": "1.0.0",
+  "description": "Phát gói tin quảng bá Bluetooth Low Energy (BLE) giúp nhận diện board ESP32 nhanh qua điện thoại hoặc nRF Connect.",
+  "chip": "ESP32"
+}

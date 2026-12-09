@@ -1,0 +1,6 @@
+{
+  "name": "Web Server điều khiển LED",
+  "version": "1.2.0",
+  "description": "Tạo điểm phát Wi-Fi SoftAP (ESP32-Control) cùng trang web nội bộ tại 192.168.4.1 để bật tắt đèn LED GPIO 2 từ xa.",
+  "chip": "ESP32"
+}

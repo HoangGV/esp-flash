@@ -1,0 +1,6 @@
+{
+  "name": "Blink LED tích hợp",
+  "version": "1.0.0",
+  "description": "Nhấp nháy đèn LED tích hợp trên chân GPIO 2 mỗi 500ms và in trạng thái ra cổng Serial để kiểm tra nhanh board ESP32.",
+  "chip": "ESP32"
+}

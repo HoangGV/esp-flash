@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-09T03:23:01.326Z",
+  "programs": [
+    {
+      "id": "ble-beacon",
+      "name": "BLE Beacon quảng bá",
+      "version": "1.0.0",
+      "description": "Phát gói tin quảng bá Bluetooth Low Energy (BLE) giúp nhận diện board ESP32 nhanh qua điện thoại hoặc nRF Connect.",
+      "chip": "ESP32",
+      "fqbn": "esp32:esp32:esp32",
+      "manifestPath": "/firmware/ble-beacon/manifest.json",
+      "sourceFile": "esp32-code/ble-beacon/ble-beacon.ino",
+      "compiled": false,
+      "sizeBytes": 0,
+      "updatedAt": "2026-12-09T03:23:01.326Z"
+    },
+    {
+      "id": "blink-led",
+      "name": "Blink LED tích hợp",
+      "version": "1.0.0",
+      "description": "Nhấp nháy đèn LED tích hợp trên chân GPIO 2 mỗi 500ms và in trạng thái ra cổng Serial để kiểm tra nhanh board ESP32.",
+      "chip": "ESP32",
+      "fqbn": "esp32:esp32:esp32",
+      "manifestPath": "/firmware/blink-led/manifest.json",
+      "sourceFile": "esp32-code/blink-led/blink-led.ino",
+      "compiled": false,
+      "sizeBytes": 0,
+      "updatedAt": "2026-12-09T03:23:01.326Z"
+    },
+    {
+      "id": "dht22-monitor",
+      "name": "Cảm biến DHT22",
+      "version": "1.0.2",
+      "description": "Đọc nhiệt độ, độ ẩm và chỉ số cảm nhiệt từ cảm biến DHT22 trên chân GPIO 4, xuất dữ liệu JSON qua Serial mỗi 2 giây.",
+      "chip": "ESP32",
+      "fqbn": "esp32:esp32:esp32",
+      "manifestPath": "/firmware/dht22-monitor/manifest.json",
+      "sourceFile": "esp32-code/dht22-monitor/dht22-monitor.ino",
+      "compiled": false,
+      "sizeBytes": 0,
+      "updatedAt": "2026-12-09T03:23:01.326Z"
+    },
+    {
+      "id": "i2c-scanner",
+      "name": "Dò địa chỉ thiết bị I2C",
+      "version": "1.1.0",
+      "description": "Quét toàn bộ dải địa chỉ 0x01–0x7E trên bus I2C (SDA 21 / SCL 22) để kiểm tra kết nối màn hình OLED và các module cảm biến.",
+      "chip": "ESP32",
+      "fqbn": "esp32:esp32:esp32",
+      "manifestPath": "/firmware/i2c-scanner/manifest.json",
+      "sourceFile": "esp32-code/i2c-scanner/i2c-scanner.ino",
+      "compiled": false,
+      "sizeBytes": 0,
+      "updatedAt": "2026-12-09T03:23:01.326Z"
+    },
+    {
+      "id": "web-server-led",
+      "name": "Web Server điều khiển LED",
+      "version": "1.2.0",
+      "description": "Tạo điểm phát Wi-Fi SoftAP (ESP32-Control) cùng trang web nội bộ tại 192.168.4.1 để bật tắt đèn LED GPIO 2 từ xa.",
+      "chip": "ESP32",
+      "fqbn": "esp32:esp32:esp32",
+      "manifestPath": "/firmware/web-server-led/manifest.json",
+      "sourceFile": "esp32-code/web-server-led/web-server-led.ino",
+      "compiled": false,
+      "sizeBytes": 0,
+      "updatedAt": "2026-12-09T03:23:01.326Z"
+    },
+    {
+      "id": "wifi-scanner",
+      "name": "WiFi Scanner 2.4GHz",
+      "version": "1.1.0",
+      "description": "Quét toàn bộ mạng Wi-Fi xung quanh theo chu kỳ 5 giây, hiển thị SSID, cường độ tín hiệu RSSI, kênh và loại mã hóa qua Serial.",
+      "chip": "ESP32",
+      "fqbn": "esp32:esp32:esp32",
+      "manifestPath": "/firmware/wifi-scanner/manifest.json",
+      "sourceFile": "esp32-code/wifi-scanner/wifi-scanner.ino",
+      "compiled": false,
+      "sizeBytes": 0,
+      "updatedAt": "2026-12-09T03:23:01.326Z"
+    }
+  ]
+}
