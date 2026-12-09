@@ -42,12 +42,6 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           >
             Danh mục
           </a>
-          <a
-            href="#ghi-chu"
-            className="whitespace-nowrap shrink-0 py-1 underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)] hover:underline"
-          >
-            Ghi chú kỹ thuật
-          </a>
         </nav>
 
         {/* Zone 3: Single theme switch control */}
@@ -57,18 +51,12 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             onClick={onToggleTheme}
             aria-label={isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
             aria-pressed={isDark}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] shrink-0 transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] cursor-pointer"
           >
             {isDark ? (
-              <>
-                <Sun className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
-                <span>Sáng</span>
-              </>
+              <Sun className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
             ) : (
-              <>
-                <Moon className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
-                <span>Tối</span>
-              </>
+              <Moon className="h-4 w-4 text-[var(--accent-text)]" aria-hidden="true" />
             )}
           </button>
         </div>

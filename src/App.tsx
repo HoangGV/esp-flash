@@ -324,14 +324,10 @@ export default function App() {
               className="font-editorial font-medium leading-[1.12] tracking-tight text-[var(--text-primary)]"
               style={{ fontSize: "clamp(2.25rem, 4.2vw, 3.5rem)" }}
             >
-              Nạp firmware ESP32 trực tiếp từ trình duyệt.
+              Nạp firmware ESP32
+              <br />
+              Người Đồng Hành
             </h1>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              Thư viện chương trình mẫu cho bo mạch ESP32 sẵn sàng nạp qua Web Serial API —
-              chỉ cần cắm cáp USB, chọn cổng COM và hoàn tất ngay trên máy tính mà không cần
-              cài đặt công cụ lập trình.
-            </p>
           </div>
 
           {/* Web Serial Unsupported Notice */}
@@ -486,59 +482,6 @@ export default function App() {
           )}
         </section>
 
-        {/* Technical Footnotes: Drivers & BOOT button */}
-        <section
-          id="ghi-chu"
-          aria-labelledby="notes-heading"
-          className="border-t border-[var(--border-hairline)] py-12 sm:py-16"
-        >
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2
-                id="notes-heading"
-                className="font-editorial text-2xl font-medium text-[var(--text-primary)]"
-              >
-                Ghi chú kỹ thuật
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                Hai lưu ý phổ biến nhất khi máy tính không nhận cổng COM hoặc ESP32 không tự
-                chuyển sang chế độ nạp firmware.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:col-span-8">
-              <div className="border-t border-[var(--border-hairline)] pt-4 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                <h3 className="font-sans text-base font-semibold text-[var(--text-primary)]">
-                  Driver USB-to-Serial (CP210x / CH340)
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Nếu hộp thoại chọn cổng của trình duyệt không hiện thiết bị, hãy kiểm tra IC
-                  chuyển đổi USB trên mạch ESP32 và cài đúng driver{" "}
-                  <span className="font-mono-tech text-[var(--text-primary)]">CP210x</span>{" "}
-                  (Silicon Labs) hoặc{" "}
-                  <span className="font-mono-tech text-[var(--text-primary)]">CH340</span>{" "}
-                  (WCH). Đồng thời đảm bảo bạn đang dùng dây cáp USB có truyền dữ liệu, không
-                  phải dây chỉ sạc.
-                </p>
-              </div>
-
-              <div className="border-t border-[var(--border-hairline)] pt-4 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                <h3 className="font-sans text-base font-semibold text-[var(--text-primary)]">
-                  Giữ nút BOOT khi không tự vào chế độ nạp
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Một số mạch ESP32 DevKit không tự động reset vào chế độ nạp. Khi thấy trạng
-                  thái kết nối chờ lâu, hãy nhấn giữ nút{" "}
-                  <span className="font-mono-tech text-[var(--text-primary)]">BOOT</span>{" "}
-                  (hoặc <span className="font-mono-tech text-[var(--text-primary)]">IO0</span>),
-                  bấm nhả nút{" "}
-                  <span className="font-mono-tech text-[var(--text-primary)]">EN/RST</span>{" "}
-                  một lần, rồi thả nút BOOT khi thanh tiến trình bắt đầu chạy.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       {/* Quiet Editorial Footer */}
@@ -555,10 +498,7 @@ export default function App() {
               NDH ESP
             </p>
           </div>
-          <p>
-            Web Serial API · Biên dịch tự động từ thư mục{" "}
-            <span className="font-mono-tech">/esp32-code</span> · Triển khai tĩnh trên Cloudflare Workers
-          </p>
+          <p>© {new Date().getFullYear()} Người Đồng Hành</p>
         </div>
       </footer>
 
