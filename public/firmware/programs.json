@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:23:01.326Z",
+  "generatedAt": "2026-12-09T03:39:16.234Z",
   "programs": [
     {
       "id": "ble-beacon",
@@ -10,9 +10,9 @@
       "fqbn": "esp32:esp32:esp32",
       "manifestPath": "/firmware/ble-beacon/manifest.json",
       "sourceFile": "esp32-code/ble-beacon/ble-beacon.ino",
-      "compiled": false,
-      "sizeBytes": 0,
-      "updatedAt": "2026-12-09T03:23:01.326Z"
+      "compiled": true,
+      "sizeBytes": 4194304,
+      "updatedAt": "2026-12-09T03:39:16.234Z"
     },
     {
       "id": "blink-led",
@@ -23,9 +23,9 @@
       "fqbn": "esp32:esp32:esp32",
       "manifestPath": "/firmware/blink-led/manifest.json",
       "sourceFile": "esp32-code/blink-led/blink-led.ino",
-      "compiled": false,
-      "sizeBytes": 0,
-      "updatedAt": "2026-12-09T03:23:01.326Z"
+      "compiled": true,
+      "sizeBytes": 4194304,
+      "updatedAt": "2026-12-09T03:39:16.234Z"
     },
     {
       "id": "dht22-monitor",
@@ -36,9 +36,9 @@
       "fqbn": "esp32:esp32:esp32",
       "manifestPath": "/firmware/dht22-monitor/manifest.json",
       "sourceFile": "esp32-code/dht22-monitor/dht22-monitor.ino",
-      "compiled": false,
-      "sizeBytes": 0,
-      "updatedAt": "2026-12-09T03:23:01.326Z"
+      "compiled": true,
+      "sizeBytes": 4194304,
+      "updatedAt": "2026-12-09T03:39:16.234Z"
     },
     {
       "id": "i2c-scanner",
@@ -49,9 +49,9 @@
       "fqbn": "esp32:esp32:esp32",
       "manifestPath": "/firmware/i2c-scanner/manifest.json",
       "sourceFile": "esp32-code/i2c-scanner/i2c-scanner.ino",
-      "compiled": false,
-      "sizeBytes": 0,
-      "updatedAt": "2026-12-09T03:23:01.326Z"
+      "compiled": true,
+      "sizeBytes": 4194304,
+      "updatedAt": "2026-12-09T03:39:16.234Z"
     },
     {
       "id": "web-server-led",
@@ -62,9 +62,9 @@
       "fqbn": "esp32:esp32:esp32",
       "manifestPath": "/firmware/web-server-led/manifest.json",
       "sourceFile": "esp32-code/web-server-led/web-server-led.ino",
-      "compiled": false,
-      "sizeBytes": 0,
-      "updatedAt": "2026-12-09T03:23:01.326Z"
+      "compiled": true,
+      "sizeBytes": 4194304,
+      "updatedAt": "2026-12-09T03:39:16.234Z"
     },
     {
       "id": "wifi-scanner",
@@ -75,9 +75,9 @@
       "fqbn": "esp32:esp32:esp32",
       "manifestPath": "/firmware/wifi-scanner/manifest.json",
       "sourceFile": "esp32-code/wifi-scanner/wifi-scanner.ino",
-      "compiled": false,
-      "sizeBytes": 0,
-      "updatedAt": "2026-12-09T03:23:01.326Z"
+      "compiled": true,
+      "sizeBytes": 4194304,
+      "updatedAt": "2026-12-09T03:39:16.234Z"
     }
   ]
 }
