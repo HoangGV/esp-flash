@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-firmware-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build-firmware:
     runs-on: ubuntu-latest
@@ -39,17 +43,18 @@ jobs:
           path: |
             ~/.arduino15
             ~/Arduino/libraries
-          key: ${{ runner.os }}-arduino-esp32-v3.1.1-v1
+          key: ${{ runner.os }}-arduino-esp32-3.1.1-${{ hashFiles('esp32-code/**/program.json', '.github/workflows/build-firmware.yml') }}
           restore-keys: |
-            ${{ runner.os }}-arduino-esp32-
+            ${{ runner.os }}-arduino-esp32-3.1.1-
 
       - name: Configure Arduino CLI & install ESP32 core
         run: |
           arduino-cli config init --overwrite
           arduino-cli config set board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
-          arduino-cli core update-index
-          arduino-cli core install esp32:esp32@3.1.1
-          arduino-cli lib install "DHT sensor library" "Adafruit Unified Sensor"
+          if ! arduino-cli core list | grep -q "esp32:esp32.*3\.1\.1"; then
+            arduino-cli core update-index
+            arduino-cli core install esp32:esp32@3.1.1
+          fi
 
       - name: Compile ESP32 sketches & generate manifests
         run: node scripts/build-firmware.mjs
@@ -58,12 +63,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/firmware
+          git config user.name "NDH ESP Firmware Builder"
+          git config user.email "ndh-esp-bot@users.noreply.github.com"
+          git add -A public/firmware
           if git diff --cached --quiet; then
-            echo "No firmware changes to commit."
+            echo "Không có thay đổi mới trong public/firmware — bỏ qua bước commit."
             exit 0
           fi
-          git commit -m "chore(firmware): build ESP32 binaries and manifests [skip ci]"
+          git commit -m "chore: cập nhật firmware"
+          git pull --rebase origin main
           git push origin HEAD:main

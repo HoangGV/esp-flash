@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Biên dịch toàn bộ sketch ESP32 trong /esp32-code thành firmware .bin gộp (offset 0x0),
+ * tự động cài thư viện khai báo trong trường `libraries` của từng program.json,
  * sinh manifest.json theo chuẩn ESP Web Tools cho từng chương trình,
  * và sinh public/firmware/programs.json cho giao diện React.
  *
  * Cách dùng:
- *   node scripts/build-firmware.mjs               # Biên dịch thật bằng arduino-cli
- *   node scripts/build-firmware.mjs --catalog-only # Chỉ sinh manifest.json & programs.json (không cần arduino-cli)
+ *   node scripts/build-firmware.mjs                 # Biên dịch thật bằng arduino-cli
+ *   node scripts/build-firmware.mjs --catalog-only  # Chỉ sinh manifest.json & programs.json (không cần arduino-cli)
  */
 
 import { execFileSync } from "node:child_process";
@@ -31,6 +32,20 @@ const CHIP_FQBN_MAP = {
   "ESP32-C6": "esp32:esp32:esp32c6",
 };
 
+function runArduinoCli(args, description) {
+  try {
+    execFileSync("arduino-cli", args, { stdio: "inherit" });
+  } catch (error) {
+    const exitCode =
+      typeof error?.status === "number" && error.status !== 0 ? error.status : 1;
+    console.error(
+      `\n[build-firmware] LỖI NGHIÊM TRỌNG khi ${description} (mã thoát ${exitCode}).`
+    );
+    console.error(`[build-firmware] Lệnh thất bại: arduino-cli ${args.join(" ")}`);
+    process.exit(exitCode);
+  }
+}
+
 function checkArduinoCli() {
   try {
     const version = execFileSync("arduino-cli", ["version"], {
@@ -51,6 +66,90 @@ function checkArduinoCli() {
       ].join("\n")
     );
     process.exit(1);
+  }
+}
+
+/**
+ * Tách chuỗi khai báo thư viện dạng "LiquidCrystal I2C" hoặc "LiquidCrystal I2C@1.1.2".
+ */
+function parseLibrarySpec(rawSpec) {
+  const trimmed = String(rawSpec || "").trim();
+  const atIndex = trimmed.lastIndexOf("@");
+  if (atIndex > 0) {
+    return {
+      spec: trimmed,
+      name: trimmed.slice(0, atIndex).trim(),
+      version: trimmed.slice(atIndex + 1).trim(),
+    };
+  }
+  return {
+    spec: trimmed,
+    name: trimmed,
+    version: null,
+  };
+}
+
+/**
+ * Lấy danh sách thư viện Arduino đã cài sẵn để tránh cài trùng lặp.
+ * Trả về Map<lowercaseName, installedVersion>.
+ */
+function getInstalledLibraries() {
+  const installed = new Map();
+  try {
+    const raw = execFileSync("arduino-cli", ["lib", "list", "--format", "json"], {
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    const parsed = JSON.parse(raw);
+    const list = Array.isArray(parsed)
+      ? parsed
+      : Array.isArray(parsed?.installed_libraries)
+        ? parsed.installed_libraries
+        : [];
+
+    for (const item of list) {
+      const lib = item?.library ?? item;
+      if (lib?.name) {
+        installed.set(String(lib.name).toLowerCase(), String(lib.version || ""));
+      }
+    }
+  } catch {
+    // Nếu chưa có thư viện nào được cài hoặc output trống, trả về Map rỗng
+  }
+  return installed;
+}
+
+/**
+ * Cài các thư viện khai báo trong `program.libraries` nếu chưa có (hoặc khác phiên bản chỉ định).
+ */
+function ensureLibrariesInstalled(program, installedLibraries) {
+  if (!Array.isArray(program.libraries) || program.libraries.length === 0) {
+    return;
+  }
+
+  for (const rawSpec of program.libraries) {
+    const { spec, name, version } = parseLibrarySpec(rawSpec);
+    if (!name) continue;
+
+    const key = name.toLowerCase();
+    const existingVersion = installedLibraries.get(key);
+
+    if (existingVersion !== undefined) {
+      if (!version || existingVersion === version) {
+        console.log(
+          `[build-firmware] Thư viện "${name}" (${existingVersion || "đã cài"}) đã có sẵn — bỏ qua.`
+        );
+        continue;
+      }
+      console.log(
+        `[build-firmware] Cập nhật thư viện "${name}" từ ${existingVersion} sang ${version}...`
+      );
+    } else {
+      console.log(`[build-firmware] Đang cài thư viện "${spec}" cho '${program.id}'...`);
+    }
+
+    runArduinoCli(["lib", "install", spec], `cài thư viện "${spec}" cho '${program.id}'`);
+    installedLibraries.set(key, version || "installed");
   }
 }
 
@@ -87,6 +186,9 @@ function discoverPrograms() {
     const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
     const chip = (meta.chip || "ESP32").toUpperCase();
     const fqbn = meta.fqbn || CHIP_FQBN_MAP[chip] || CHIP_FQBN_MAP.ESP32;
+    const libraries = Array.isArray(meta.libraries)
+      ? meta.libraries.map((lib) => String(lib).trim()).filter(Boolean)
+      : [];
 
     programs.push({
       id: slug,
@@ -95,6 +197,7 @@ function discoverPrograms() {
       description: meta.description || "",
       chip,
       fqbn,
+      libraries,
       order: typeof meta.order === "number" ? meta.order : 999,
       sketchDir: programDir,
       sketchFile: `${slug}.ino`,
@@ -128,11 +231,10 @@ function compileSketch(program, targetDir) {
 
   try {
     console.log(
-      `[build-firmware] Đang biên dịch '${program.name}' (${program.id}) cho ${program.fqbn}...`
+      `\n[build-firmware] Đang biên dịch '${program.name}' (${program.id}) cho ${program.fqbn}...`
     );
 
-    execFileSync(
-      "arduino-cli",
+    runArduinoCli(
       [
         "compile",
         "--fqbn",
@@ -141,14 +243,15 @@ function compileSketch(program, targetDir) {
         tempBuildDir,
         program.sketchDir,
       ],
-      { stdio: "inherit" }
+      `biên dịch sketch '${program.id}' (${program.fqbn})`
     );
 
     const mergedBin = findMergedBinary(tempBuildDir, program.id);
     if (!mergedBin) {
-      throw new Error(
-        `Không tìm thấy file .merged.bin sau khi biên dịch '${program.id}'. Hãy đảm bảo bạn đang dùng esp32:esp32 core phiên bản >= 2.0.14 (khuyến nghị 3.x).`
+      console.error(
+        `[build-firmware] Lỗi: Không tìm thấy file .merged.bin sau khi biên dịch '${program.id}'. Hãy đảm bảo đang dùng core esp32:esp32 >= 2.0.14 (khuyến nghị 3.x).`
       );
+      process.exit(1);
     }
 
     const destBinPath = path.join(targetDir, "firmware.bin");
@@ -196,8 +299,14 @@ function writeManifest(program, targetDir) {
 }
 
 function main() {
+  let installedLibraries = new Map();
+
   if (!CATALOG_ONLY) {
     checkArduinoCli();
+    console.log("[build-firmware] Cập nhật chỉ mục core & thư viện Arduino...");
+    runArduinoCli(["core", "update-index"], "cập nhật chỉ mục core (core update-index)");
+    runArduinoCli(["lib", "update-index"], "cập nhật chỉ mục thư viện (lib update-index)");
+    installedLibraries = getInstalledLibraries();
   }
 
   const programs = discoverPrograms();
@@ -207,6 +316,15 @@ function main() {
   }
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+
+  // Xóa thư mục firmware cũ không còn tồn tại trong /esp32-code
+  const activeIds = new Set(programs.map((program) => program.id));
+  for (const entry of fs.readdirSync(OUTPUT_DIR, { withFileTypes: true })) {
+    if (entry.isDirectory() && !activeIds.has(entry.name)) {
+      fs.rmSync(path.join(OUTPUT_DIR, entry.name), { recursive: true, force: true });
+      console.log(`[build-firmware] Đã dọn thư mục firmware cũ: public/firmware/${entry.name}`);
+    }
+  }
 
   const catalog = [];
   const builtAt = new Date().toISOString();
@@ -219,6 +337,7 @@ function main() {
     let sizeBytes = 0;
 
     if (!CATALOG_ONLY) {
+      ensureLibrariesInstalled(program, installedLibraries);
       const result = compileSketch(program, programOutDir);
       compiled = result.compiled;
       sizeBytes = result.sizeBytes;
@@ -254,7 +373,7 @@ function main() {
   );
 
   console.log(
-    `[build-firmware] Đã sinh public/firmware/programs.json (${catalog.length} chương trình).`
+    `\n[build-firmware] Đã sinh public/firmware/programs.json (${catalog.length} chương trình).`
   );
 }
 

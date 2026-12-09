@@ -3,5 +3,8 @@
   "version": "1.0.0",
   "description": "Firmware dẫn đường dành cho mạch ESP32 DevKitC (tệp esp32-devkitc-code-v1.0.0.ino).",
   "chip": "ESP32",
-  "order": 2
+  "order": 2,
+  "libraries": [
+    "LiquidCrystal I2C@1.1.2"
+  ]
 }

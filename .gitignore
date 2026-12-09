@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Chỉ dùng npm (package-lock.json); bỏ qua lockfile của trình quản lý gói khác
+bun.lock
+bun.lockb
+yarn.lock
+pnpm-lock.yaml

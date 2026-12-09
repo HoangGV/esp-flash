@@ -1,6 +1,32 @@
 {
-  "generatedAt": "2026-12-09T03:39:16.234Z",
+  "generatedAt": "2026-12-09T08:07:00.805Z",
   "programs": [
+    {
+      "id": "esp32-c3-supermini-code-v1.0.0",
+      "name": "Dẫn đường ESP32 C3 SuperMini",
+      "version": "1.0.0",
+      "description": "Firmware dẫn đường tối ưu cho mạch ESP32-C3 SuperMini (tệp esp32-c3-supermini-code-v1.0.0.ino).",
+      "chip": "ESP32-C3",
+      "fqbn": "esp32:esp32:esp32c3",
+      "manifestPath": "/firmware/esp32-c3-supermini-code-v1.0.0/manifest.json",
+      "sourceFile": "esp32-code/esp32-c3-supermini-code-v1.0.0/esp32-c3-supermini-code-v1.0.0.ino",
+      "compiled": false,
+      "sizeBytes": 0,
+      "updatedAt": "2026-12-09T08:07:00.805Z"
+    },
+    {
+      "id": "esp32-devkitc-code-v1.0.0",
+      "name": "Dẫn đường ESP32 DevKitC",
+      "version": "1.0.0",
+      "description": "Firmware dẫn đường dành cho mạch ESP32 DevKitC (tệp esp32-devkitc-code-v1.0.0.ino).",
+      "chip": "ESP32",
+      "fqbn": "esp32:esp32:esp32",
+      "manifestPath": "/firmware/esp32-devkitc-code-v1.0.0/manifest.json",
+      "sourceFile": "esp32-code/esp32-devkitc-code-v1.0.0/esp32-devkitc-code-v1.0.0.ino",
+      "compiled": false,
+      "sizeBytes": 0,
+      "updatedAt": "2026-12-09T08:07:00.805Z"
+    },
     {
       "id": "ble-beacon",
       "name": "BLE Beacon quảng bá",
@@ -12,7 +38,7 @@
       "sourceFile": "esp32-code/ble-beacon/ble-beacon.ino",
       "compiled": true,
       "sizeBytes": 4194304,
-      "updatedAt": "2026-12-09T03:39:16.234Z"
+      "updatedAt": "2026-12-09T08:07:00.805Z"
     },
     {
       "id": "blink-led",
@@ -25,7 +51,7 @@
       "sourceFile": "esp32-code/blink-led/blink-led.ino",
       "compiled": true,
       "sizeBytes": 4194304,
-      "updatedAt": "2026-12-09T03:39:16.234Z"
+      "updatedAt": "2026-12-09T08:07:00.805Z"
     },
     {
       "id": "dht22-monitor",
@@ -38,7 +64,7 @@
       "sourceFile": "esp32-code/dht22-monitor/dht22-monitor.ino",
       "compiled": true,
       "sizeBytes": 4194304,
-      "updatedAt": "2026-12-09T03:39:16.234Z"
+      "updatedAt": "2026-12-09T08:07:00.805Z"
     },
     {
       "id": "i2c-scanner",
@@ -51,7 +77,7 @@
       "sourceFile": "esp32-code/i2c-scanner/i2c-scanner.ino",
       "compiled": true,
       "sizeBytes": 4194304,
-      "updatedAt": "2026-12-09T03:39:16.234Z"
+      "updatedAt": "2026-12-09T08:07:00.805Z"
     },
     {
       "id": "web-server-led",
@@ -64,7 +90,7 @@
       "sourceFile": "esp32-code/web-server-led/web-server-led.ino",
       "compiled": true,
       "sizeBytes": 4194304,
-      "updatedAt": "2026-12-09T03:39:16.234Z"
+      "updatedAt": "2026-12-09T08:07:00.805Z"
     },
     {
       "id": "wifi-scanner",
@@ -77,7 +103,7 @@
       "sourceFile": "esp32-code/wifi-scanner/wifi-scanner.ino",
       "compiled": true,
       "sizeBytes": 4194304,
-      "updatedAt": "2026-12-09T03:39:16.234Z"
+      "updatedAt": "2026-12-09T08:07:00.805Z"
     }
   ]
 }
