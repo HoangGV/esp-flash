@@ -1,0 +1,7 @@
+{
+  "name": "Dẫn đường ESP32 DevKitC",
+  "version": "1.0.0",
+  "description": "Firmware dẫn đường dành cho mạch ESP32 DevKitC (tệp esp32-devkitc-code-v1.0.0.ino).",
+  "chip": "ESP32",
+  "order": 2
+}

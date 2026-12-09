@@ -95,10 +95,13 @@ function discoverPrograms() {
       description: meta.description || "",
       chip,
       fqbn,
+      order: typeof meta.order === "number" ? meta.order : 999,
       sketchDir: programDir,
       sketchFile: `${slug}.ino`,
     });
   }
+
+  programs.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 
   return programs;
 }

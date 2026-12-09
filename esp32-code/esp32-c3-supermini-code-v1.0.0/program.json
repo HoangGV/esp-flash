@@ -1,0 +1,7 @@
+{
+  "name": "Dẫn đường ESP32 C3 SuperMini",
+  "version": "1.0.0",
+  "description": "Firmware dẫn đường tối ưu cho mạch ESP32-C3 SuperMini (tệp esp32-c3-supermini-code-v1.0.0.ino).",
+  "chip": "ESP32-C3",
+  "order": 1
+}

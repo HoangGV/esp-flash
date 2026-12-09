@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="NDH ESP Logo">
+  <path
+    d="M44.5 11.5h39c9.2 0 17.7 4.9 22.3 12.9l17.4 30.2c4.6 8 4.6 17.8 0 25.8l-17.4 30.2c-4.6 8-13.1 12.9-22.3 12.9h-39c-9.2 0-17.7-4.9-22.3-12.9L4.8 80.4c-4.6-8-4.6-17.8 0-25.8l17.4-30.2c4.6-8 13.1-12.9 22.3-12.9Z"
+    fill="#F92C23"
+  />
+  <text
+    x="64"
+    y="78"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="40"
+    font-weight="700"
+    letter-spacing="1.5"
+  >
+    ESP
+  </text>
+</svg>

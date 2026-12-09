@@ -544,9 +544,17 @@ export default function App() {
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-[var(--border-hairline)] py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <p className="font-editorial text-sm text-[var(--text-secondary)]">
-            ESP32 Flash Studio
-          </p>
+          <div className="inline-flex items-center gap-2">
+            <img
+              src="/ndh-esp-logo.svg"
+              alt=""
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 object-contain"
+            />
+            <p className="font-editorial text-sm font-medium text-[var(--text-secondary)]">
+              NDH ESP
+            </p>
+          </div>
           <p>
             Web Serial API · Biên dịch tự động từ thư mục{" "}
             <span className="font-mono-tech">/esp32-code</span> · Triển khai tĩnh trên Cloudflare Workers

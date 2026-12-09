@@ -11,12 +11,18 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line display wordmark */}
+        {/* Zone 1: Single-line brand logo & wordmark */}
         <a
           href="#"
-          className="font-editorial text-xl font-medium tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--accent-text)]"
+          className="inline-flex items-center gap-2.5 font-editorial text-xl font-semibold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[var(--accent-text)]"
         >
-          ESP32 Flash
+          <img
+            src="/ndh-esp-logo.svg"
+            alt=""
+            aria-hidden="true"
+            className="h-7 w-7 shrink-0 object-contain"
+          />
+          <span>NDH ESP</span>
         </a>
 
         {/* Zone 2: Clean single-line navigation links */}
